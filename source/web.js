@@ -8,9 +8,10 @@ const groups={
  Products:['products',routes[1],routes[0],routes[2],routes[3],'platform'],
  Solutions:['solutions','why-change','label-versions','equipment-names','audit-handoff','use-cases'],
  Resources:['resources','annotated-case','record-requirements','scorecard','faq','request-demo'],
- Company:['about','trust','contact','privacy','terms']
+ Company:['about','team','trust','contact','privacy','terms']
 }
 const describe={
+ 'team':'Meet the people who review hygiene and label records.',
  'why-change':'Trace a signed check back to the proof in effect.',
  'label-versions':'Compare the revision signed by QA with the effective artwork.',
  'equipment-names':'Establish which line a cleaning record belongs to.',
@@ -133,6 +134,7 @@ function indexRows(ids){
  return `<div class="indexRows">${ids.map((id,i)=>`<a href="#${id}"><small>0${i+1}</small><div><b>${pages[id]}</b><p>${describe[id]||products[routes.indexOf(id)]?.[1]}</p></div>ICONup</a>`).join('')}</div>`
 }
 function library(id){
+ if(id==='team')return allergenTeam(true)
  const task=tasks.find(x=>x[0]===id)
  if(task){let [name,title,intro,job,step,next,i]=task
   return titleBox('Solutions / '+pages[id],title,intro,demo(i,'Inspect the case')+link(routes[i]),specs[i][5])+pair(job,step,block('What the reviewer can do',next)+block('In the workbench',products[i][2])+cta(routes[i]))

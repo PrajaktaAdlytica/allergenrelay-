@@ -1,7 +1,7 @@
 const captures=CAPTURES
 const routes=['equipment-crosswalk','changeover-reconciliation','qa-exceptions','audit-dossier']
 const directory=Object.fromEntries(products.map(([title],i)=>[routes[i],title]))
-const pages={...directory,'use-cases':'Use cases',pricing:'Pricing',pilot:'Request a paid pilot',about:'About',contact:'Contact',privacy:'Privacy','sign-in':'Sign in',scorecard:'Evaluation scorecard',account:'Pilot workspace'}
+const pages={...directory,'use-cases':'Use cases',pricing:'Pricing',pilot:'Request a paid pilot',team:'Team',about:'About',contact:'Contact',privacy:'Privacy','sign-in':'Sign in',scorecard:'Evaluation scorecard',account:'Pilot workspace'}
 const pills=['Equipment register','Cleaning logs','Packaging checks','Approved proofs','ERP lot history']
 const specs=[
  ['Check the equipment name against the register in effect on the date of the run.',[0,1,4],'Map the alias','Compare the ID in the cleaning log with the line assignment for that date. Keep shared or undated aliases open.','A sanitation records owner can see which assignment a reviewer needs to verify.',1],

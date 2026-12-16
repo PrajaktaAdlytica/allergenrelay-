@@ -1,0 +1,66 @@
+.people-study {
+  color: #193d30;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+}
+#landing #method .people-preview {
+  padding-bottom: 28px;
+  border-bottom: 1px solid #193d3040;
+  margin-bottom: 36px;
+}
+#page #flow #content .people-page {
+  background: #fbfeeff2;
+  padding: var(--gutter);
+  border-radius: 26px;
+}
+.people-study .people-heading { margin-bottom: clamp(18px,2vw,32px); }
+:is(#landing,#page) .people-study .people-label {
+  margin: 0 0 12px;
+  color: #456442;
+  font: 600 12px/1.3 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+:is(#landing,#page) .people-study :is(h1,h2,h3) {
+  margin: 0;
+  font-family: Archivo, sans-serif;
+  color: inherit;
+  font-weight: 550;
+  text-wrap: balance;
+  max-width: none;
+  letter-spacing: -.035em;
+  line-height: 1.06;
+  font-size: clamp(32px, 3.2vw, 68px);
+}
+.people-study .people-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,1.6vw,30px); }
+.people-study article { min-width: 0; margin: 0; }
+.people-study .people-photo { aspect-ratio: 1; overflow: hidden; border-radius: 16px 16px 30% 16px; transition: border-radius .35s; }
+.people-study article+article .people-photo { border-radius: 16px 30% 16px 16px; }
+.people-study .people-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.people-study .people-text { padding-top: 16px; }
+#landing .people-study .people-text h3, #page #flow #content .people-study .people-text h2 { font-size: clamp(20px,1.55vw,34px); letter-spacing: -.022em; }
+#page #flow .people-study .people-text p { font-size: clamp(16px,1.1vw,21px); line-height: 1.5; margin: 12px 0 0; max-width: 42ch; color: inherit; }
+.people-study .people-tail { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 24px; }
+.people-study .people-tail small { color: inherit; font-size: 13px; opacity: .84; }
+.people-study .people-tail a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #193d30; gap: 10px; padding: 6px 16px; border-radius: 24px; background: #dcecc8; }
+.people-tail a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.people-tail a:is(:hover,:focus-visible) { background:#c6e5a8; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .people-study article:hover img { transform: scale(1.04); }
+  .people-study article:hover .people-photo { border-radius: 16px; }
+  .people-tail a span { transition: transform .25s ease; }
+  .people-tail a:hover span { transform: translateX(4px); }
+}
+@media(max-width: 580px) {
+  .people-study .people-row { grid-template-columns: 1fr; gap: 28px; }
+  .people-study .people-photo { aspect-ratio: 6 / 5; }
+  .people-study .people-photo img { object-position: center 32%; }
+}
+
+@media (min-width: 360px) and (max-width: 580px) {
+  #method .people-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+  #method .people-photo { aspect-ratio: 1; }
+  #landing #method .people-text h3 { font-size: 17px; }
+  #method .people-tail { margin-top: 16px; }
+  #method .people-tail a { font-size: 14px; padding-inline: 12px; }
+}

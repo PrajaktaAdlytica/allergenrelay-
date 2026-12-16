@@ -20,14 +20,16 @@ s=read('page.html')
 review=read('review.html').replace('<button class="textLink" onclick="go(0)">ICONreplay Replay the comparison</button>', '<button class="round" aria-label="Close review" onclick="desk.close()">ICONclose</button>').split('</main>')
 s=s.replace('WORKBENCH',review[0]).replace('POPUP',review[1])
 js='\n'.join(read(x) for x in ['top.js','review.js','app.js'])
-js=js.replace('SITELOGIC',read('art.js')+'\n'+read('site.js')+'\n'+read('glyphs.js')+'\n'+read('auth.js')+'\n'+read('web.js')+'\n'+read('chapters.js')+'\n'+read('home.js')+'\n'+read('journey.js'))
+js=js.replace('SITELOGIC',read('team.js')+'\n'+read('art.js')+'\n'+read('site.js')+'\n'+read('glyphs.js')+'\n'+read('auth.js')+'\n'+read('web.js')+'\n'+read('chapters.js')+'\n'+read('home.js')+'\n'+read('journey.js'))
+for photo in sorted(Path('portraits').glob('*.webp')):
+ js=js.replace(photo.as_posix(),uri(photo,'image/webp'))
 s=s.replace('LOGIC',js).replace('FULLMARK',emblem('crest-color')).replace('DARKMARK',emblem('monogram-reverse')).replace('TOUCHICON',uri('brand/favicon-180.png','image/png')).replace('LOGO',logo).replace('FAV',uri('Favicon.svg','image/svg+xml'))
 s=re.sub('ICON([a-z]+)',lambda m:svg(ico[m[1]]),s)
 pics=[uri('poster'+str(i)+'.webp','image/webp') for i in range(16) if Path('poster'+str(i)+'.webp').exists()]
 vars=':root{--plant:url('+uri('plant.jpg','image/jpeg')+');'+''.join('--'+n+':url('+uri(n+'.svg','image/svg+xml')+');' for n in ['office','store','valley','road'])+'}'
 fonts+='@font-face{font-family:House;src:url('+uri(str(next(Path('vendor/cormorant').glob('*.woff2'))),'font/woff2')+') format("woff2");font-weight:300 700;font-display:swap}'
 lic+=read('vendor/cormorant/LICENSE')
-css=fonts+vars+''.join(read(n+'.css') for n in ['review','cinema','identity','site','web','home','journey','panorama','controls','auth','house'])
+css=fonts+vars+''.join(read(n+'.css') for n in ['review','cinema','identity','site','web','home','journey','panorama','controls','auth','house','team'])
 s=s.replace('STYLES',css).replace('POSTERS',str(pics)).replace('ENGINE',read('world.min.js'))
 s=s.replace('CAPTURES',str([uri('detail'+str(n)+'.jpg','image/jpeg') for n in range(4) if Path('detail'+str(n)+'.jpg').exists()]))
 page=s+'\n<!-- '+(lic+read('THREE-LICENSE.txt')).replace('--','- -')+' -->'

@@ -8,7 +8,7 @@ const pageShots={
  'use-cases':[0,1,2], 'solutions':[1,2,3], 'why-change':[1,2,3],
  'platform':[0,2,4], 'label-versions':[2,3,4], 'equipment-names':[1,2,3],
  'audit-handoff':[4,5,6], 'pricing':[6,6.19,7], 'pilot':[6,6.22,7],
- 'about':[0,1,2], 'contact':[7,6.92,7], 'scorecard':[6,5,4],
+ 'team':[0,2,3], 'about':[0,1,2], 'contact':[7,6.92,7], 'scorecard':[6,5,4],
  'account':[5,6,7], 'trust':[5,4,3], 'privacy':[4,5,6], 'terms':[4,5,6],
  'record-requirements':[5,4,3], 'annotated-case':[2,3,4], 'resources':[5,4,3],
  'sign-in':[0,1,2], 'request-demo':[1,2,3], 'faq':[5,6,7], 'missing':[7,6,5],

@@ -39,6 +39,7 @@ landing.innerHTML=`
  ${buttonLink('use-cases','See use cases by role')}</div>
 </section>
 <section id="method"><div class="inner">
+ ${allergenTeam()}
  <div class="overline">Paid evaluation</div>
  <div class="pairHead"><h2>Test it on your last<br><em>40 changeovers.</em></h2><p>Blind-review the same closed cases with AllergenRelay and your existing QA process. Include approved variations and agree on error limits before you start.</p></div>
  <div class="protocol"><div>
