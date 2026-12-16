@@ -1,0 +1,15 @@
+<section class="review" id="desk" tabindex="-1" aria-label="Changeover Reconciliation">
+<div class="frame">
+<div class="revHead"><h2>Changeover Reconciliation<small>DEMO · SIMULATED DATA</small></h2><button class="textLink" onclick="go(0)">ICONreplay Replay the comparison</button></div>
+<div class="app">
+<div class="apphead"><div class="brand">LOGOAllergenRelay</div><span class="sim">DEMO · SIMULATED DATA</span><span class="user">MC</span></div>
+<div class="cols">
+<div class="cases"><h3>Review queue</h3><button class="case" onclick="changeCase(0)"><small>AR-041 • Line 3</small><b>Label versions</b><span id="q0"></span></button><button class="case" onclick="changeCase(1)"><small>AR-042 • Filler B</small><b>Equipment identity</b><span id="q1"></span></button></div>
+<div class="evidence"><h3 id="caseTitle"></h3><div id="date"></div><div id="compare"></div><h4>Sources</h4><div id="files"></div><div id="sourceDetail" role="status"></div></div>
+<div class="decisions"><h3>Decision history</h3><label class="assignee">QA reviewer<select aria-label="QA reviewer" id="assignee" onchange="assignCase(this.value)"><option>Maya Chen</option><option>Noah Patel</option></select></label><ol id="log" aria-live="polite"></ol><div id="status" role="status"></div><button id="ask" class="action main" onclick="act('ask')"></button><button class="action" id="record" onclick="act('record')">Mark unresolved</button><button class="action" id="confirm" onclick="act('review')">Mark finding reviewed</button><button class="textLink" id="save" onclick="download()">ICONdownload Export demo dossier</button><div id="exportStatus" role="status"></div><button class="textLink" onclick="act('reset')">Reset case</button></div>
+</div>
+<div class="appfoot">No requests are sent in this simulation. Food safety staff make all release decisions.</div>
+</div><div class="outro"><span>Compare 40 historic changeovers with your current process.</span><button class="request" onclick="menu('pilot')">Request a paid pilot ICONup</button></div>
+</div></section>
+</main>
+<dialog id="dialog" aria-label="AllergenRelay navigation"><div class="dtop"><span class="brand">LOGOAllergenRelay</span><button class="round" onclick="closeModal()" aria-label="Close">ICONclose</button></div><div id="inner"></div></dialog>

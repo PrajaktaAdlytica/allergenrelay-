@@ -1,0 +1,101 @@
+@media screen {
+ :root{--snap:cubic-bezier(.19,.72,.29,1)}
+ /* The same original marks identify the four directories in all menus. */
+ .glyph{display:inline-block;flex-shrink:0;vertical-align:middle}
+ header.frame nav :is(button,a){gap:6px}
+ header.frame nav :is(button,a) .glyph,header.frame .hact .glyph{width:17px;height:17px}
+ header.frame nav{gap:clamp(12px,1.25vw,31px)}
+ header.frame nav button[aria-expanded=true] .glyph{transform:none}
+ header.frame nav button>svg:last-child{width:13px}
+ header.frame .signin,header.frame .headDemo{gap:6px}
+ #dropdown a.opt>span,#dialog .opt>span{flex:1}
+ #dropdown a.opt .glyph,#dialog .opt .glyph{width:21px;height:21px;transform:none;margin-right:3px}
+ #dialog summary .glyph{margin-right:9px}
+ .map b,.colophon a,.endBrand a{display:inline-flex;align-items:center;gap:8px}
+ .map b .glyph{width:21px;height:21px}
+ .map b{font-weight:650;font-size:13px;letter-spacing:.05em}
+ .colophon a .glyph{width:16px;height:16px}
+ #homehead .hact,#pagehead .hact{gap:clamp(10px,1.13vw,24px)}
+ @media(min-width:1081px) and (max-width:1330px){
+  header.frame .hact :is(.signin,.headDemo){display:none}
+  #homehead .frame,#pagehead .frame{gap:9px;padding-inline:1.5vw}
+  .frame nav{gap:13px}
+  header.frame .brand{font-size:22px}
+ }
+
+ @media(max-width:405px){header.frame .headDemo .glyph{display:none}.map b{font-size:11px;gap:5px}.map b .glyph{width:16px;height:16px}}
+ /* Interaction layers share a short response. No cursor-following movement on labels. */
+ :is(a,button,summary):focus-visible{outline:3px solid #116aa3!important;outline-offset:4px;box-shadow:0 0 0 5px #fffef0!important}
+ :is(.action,.request,.headDemo,.signin,.module,.arrowlink,header.frame nav *,#dropdown a,.jobList a,.indexRows a,.shot,.roles button,.map a,.colophon a,.steps button,.answers summary,.numbersGrid a,.numbersGrid button,#roleChooser button,.case,#files button){-webkit-tap-highlight-color:#aac89555}
+ :is(.action,.request,.module,.arrowlink,.shot,.roles button,.map a,.colophon a,.steps button,.answers summary,.numbersGrid a,.numbersGrid button,#roleChooser button,.case,#files button,header.frame nav a,.headDemo,.signin,.opt){position:relative}
+ :is(.action,.request,.module,.opt,.arrowlink,.jobList a,.indexRows a,#batchstrip button,.headDemo,.signin,.endBrand a,.colophon a) svg{transition:translate .19s var(--snap),rotate .22s var(--snap),color .16s}
+ :is(.action.main,header .request,.action.line):not(.app *,dialog *){isolation:isolate;transition:color .16s,box-shadow .2s,background-color .24s,scale .15s!important}
+ :is(.action.main,header .request,.action.line):not(.app *,dialog *):before{
+   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--inkfill,#594334);
+   clip-path:ellipse(0% 0% at 12% 94%);transition:clip-path .27s var(--snap);pointer-events:none
+ }
+ :is(.action.line):not(.app *,dialog *){--inkfill:#193d30}
+ :is(.action,header .request,.module,.opt,.roles button,button.round,#roleChooser button):not(:disabled):active{scale:.98}
+ .module{isolation:isolate;transition:translate .21s var(--snap),box-shadow .21s,scale .15s}
+ .module:before{position:absolute;content:"";inset:0;z-index:-1;background:linear-gradient(115deg,#fff7,transparent 64%);opacity:0;transition:opacity .2s}
+ .module :is(.miniFile,.miniRequest,.miniRequest span,.micro span,.miniProof mark),.shot img,.roles button,#files button,.app .case{transition:transform .25s var(--snap),background-color .17s,box-shadow .19s,color .17s}
+ .module .micro span{transition:background-color .18s,color .18s}
+ .mod2 .miniRequest>svg{transition:rotate .35s var(--snap)}
+ .module .miniNodes i:after{transition:transform .38s var(--snap);left:0;transform:translateX(8px)}
+ .module .miniNodes i{min-width:26px}
+ .mod0:hover .miniNodes i:after{left:0}
+ #landing #suite .module .micro span{translate:none}
+ .map a:after,.colophon a:after,.signin:after,.headDemo:after,header.frame nav a:after,.jobList a:after,.indexRows a:after,.steps>div>button:after,.answers summary:before{
+  position:absolute;content:'';bottom:-3px;left:0;right:0;height:1px;pointer-events:none;background:currentColor;
+  transform:scaleX(0);transform-origin:left;transition:transform .19s var(--snap)
+ }
+ header.frame nav a:after,.signin:after,.headDemo:after{bottom:6px;height:2px}
+ .jobList a:after,.indexRows a:after,.steps>div>button:after,.answers summary:before{bottom:0;height:2px}
+ #dropdown .opt>span,.jobList a>div,.indexRows a>div,.steps button small{transition:translate .18s var(--snap)}
+ #batchstrip button .scrollArrow{transition:background .18s,color .18s}
+ .module:focus-visible:before{opacity:1}
+ .module:focus-visible .micro span{background:#193d30;color:#fff}
+ .module:focus-visible .miniProof>div+div{transform:none!important}
+ @media(hover:hover) and (pointer:fine){
+  :is(.action.main,header .request,.action.line):not(.app *,dialog *):is(:hover,:focus-visible):before{clip-path:ellipse(143% 205% at 12% 94%)}
+  body :is(#page,#landing,#story,#homehead) :is(.action.main,.action.line,header .request):not(.app *,dialog *):is(:hover,:focus-visible){color:#fffef6!important;box-shadow:0 4px 12px #192f2224}
+  :is(.action.main,.request,.arrowlink,.jobList a,.indexRows a,.endBrand a,.opt):is(:hover,:focus-visible)>svg:last-child{translate:3px -1px}
+  #story .home .buttons .action.line:hover svg,.headDemo:hover .glyph{translate:2px 0}
+  .module:is(:hover,:focus-visible){translate:0 -3px;box-shadow:0 8px 24px #132b2433}
+  .module:is(:hover,:focus-visible):before{opacity:1}
+  .module:is(:hover,:focus-visible) .micro svg{translate:2px -2px}
+  .mod0:is(:hover,:focus-visible) .miniNodes i:after{transform:translateX(calc(100cqw - 14px))}
+  .miniNodes i{container-type:inline-size}
+  .mod2:is(:hover,:focus-visible) .miniRequest span{transform:scale(1.09);background:#b2d997;box-shadow:0 0 0 4px #dcecc8a6}
+  .mod2:is(:hover,:focus-visible) .miniRequest>svg{rotate:-32deg}
+  .mod3:is(:hover,:focus-visible) .miniFile{transform:translateY(-3px);box-shadow:0 4px 0 #bdcca9,0 6px 0 #fffef5}
+  .mod3:is(:hover,:focus-visible) .miniFile svg:last-child{translate:0 4px}
+  .mod1:is(:hover,:focus-visible) .miniProof mark{background:#ffcca5;color:#783005}
+  .shot:hover img{transform:scale(1.016)}
+  .roles button:hover,.app .case:not([aria-pressed=true]):hover,#files button:not([aria-pressed=true]):hover{box-shadow:inset 4px 0 #56764a;background-color:#edf4e0}
+  #batchstrip button:hover .scrollArrow{background:#193d30;color:#fff}
+  #dropdown .opt:hover>span,.jobList a:hover>div,.indexRows a:hover>div{translate:4px 0}
+  .map a:hover,.colophon a:hover,header.frame nav a:hover,.headDemo:hover,.signin:hover,.arrowlink:hover{text-decoration:none!important}
+  .map a:hover:after,.colophon a:hover:after,.signin:hover:after,.headDemo:hover:after,header.frame nav a:hover:after,.jobList a:hover:after,.indexRows a:hover:after,.steps>div>button:hover:after,.answers summary:hover:before{transform:scaleX(1)}
+  header.frame nav :is(a,button):hover .glyph,.signin:hover .glyph{translate:0 -2px}
+  .steps button:hover small{translate:-4px 0}
+ }
+ @media(prefers-reduced-motion:reduce){
+  :is(.module,.module *,.action,.request,.roles button,.shot img,.map a,.arrowlink,header nav *,.jobList a>div,.indexRows a>div):is(:hover,:active,:focus-visible),:is(a,button):hover svg{translate:none!important;rotate:none!important;scale:1!important}
+  .module .miniNodes i:after,.module .miniFile,.module .miniRequest span,.module .miniProof>div+div,.shot img{transform:none!important}
+ }
+}
+
+@media screen and (min-width:1180px) and (max-width:1330px) and (min-height:571px){
+ #homehead .hact .signin,#pagehead .hact .signin{display:inline-flex}
+}
+@media screen and (prefers-reduced-motion:reduce){
+ body :is(#page,#story,#landing,#homehead) :is(.action.main,.action.line,.request,.module,.opt,.arrowlink,.jobList a,.indexRows a,.map a,.headDemo,.signin,#roleChooser button),
+ body :is(#page,#story,#landing,#homehead) :is(.action,.request,.module,.opt,.arrowlink,.jobList a,.indexRows a,.map a,.signin) *{animation:none!important;transition:none!important}
+ body :is(#page,#story,#landing,#homehead) :is(.action,.request,.module,.opt,.arrowlink,.jobList a,.indexRows a,.map a,.signin):hover,
+ body :is(#page,#story,#landing,#homehead) :is(.action,.request,.module,.opt,.arrowlink,.jobList a,.indexRows a,.map a,.signin):hover *{transform:none!important;translate:none!important;rotate:none!important}
+}
+@media screen and (hover:hover) and (pointer:fine){
+ body :is(#homehead,#page,#landing,#story) :is(.action.main,.request):not(.app *,dialog *):is(:hover,:focus-visible){background-color:#193d30!important}
+}
+

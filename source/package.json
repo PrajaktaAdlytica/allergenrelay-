@@ -1,0 +1,13 @@
+{
+  "name": "allergenrelay-local-preview",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "model": "esbuild model.js --bundle --minify --outfile=world.min.js",
+    "build": "npm run model && python3 build.py",
+    "journey": "node pathcheck.cjs && node innercheck.cjs && node extra.cjs && node navigation.cjs && node hover.cjs",
+    "test": "node runchecks.cjs && node verify.cjs && node fit.cjs && node interact.cjs"
+  },
+  "dependencies": {"three":"0.180.0"},
+  "devDependencies": {"esbuild":"0.25.10","playwright":"1.62.1"}
+}

@@ -1,0 +1,40 @@
+#page.authView{background:radial-gradient(ellipse at 50% -20%,#e4efd5 0%,transparent 62%),#fafaf5;color:#193d30;scroll-padding:0;padding:0}
+#page.authView :is(#pagehead,#sitemap){display:none}
+#page.authView #flow{margin:0;padding:0;width:100%;clip-path:none!important;mask-image:none!important}
+#page.authView #content{padding:0;margin:0;max-width:none;width:100%}
+#page.authView .access{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(30px,6vh,76px) 22px 26px;gap:32px;color:#193d30;font:500 15px/1.45 "DM Sans",sans-serif}
+#page.authView .access button{cursor:pointer;font:inherit;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;border:0;padding:0;transition:background-color .18s,color .18s}
+#page.authView .access .accessBrand{font:700 25px Archivo,sans-serif;letter-spacing:-1.4px}
+.accessBrand .mark{width:31px;height:28px;color:#594334}
+#page.authView .accessBody{width:min(100%,454px);background:#fffefa;border:1px solid #193d3020;border-radius:25px;box-shadow:0 18px 50px -24px #26382325;padding:36px 40px 30px;margin:auto 0}
+#page.authView .access h1{font:600 39px/1.12 Archivo,sans-serif;color:#193d30;letter-spacing:-2px;margin:0;text-align:center}
+#page.authView .access p{margin:9px 0 28px;font:400 15px/1.5 "DM Sans",sans-serif;text-align:center;color:#576960;letter-spacing:0}
+#accessForm label{font-size:14px;font-weight:650}
+#accessForm input{width:100%;background:white;border:1px solid #cbd2c7;border-radius:11px;padding:0 14px;height:49px;margin:7px 0 0;color:#193d30;font:400 16px "DM Sans",sans-serif}
+#accessForm input:focus{outline:3px solid #c6dfa88a;border-color:#456d46}
+#accessForm input::placeholder{color:#748079}
+#accessForm .accessRow,.accessFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 0}
+#page.authView #forgot{font-size:13px;font-weight:600;color:#396144}
+.passwordField{position:relative}
+#accessForm #accessPassword{padding-right:50px}
+#page.authView #reveal{position:absolute;right:1px;bottom:1px;width:46px;height:46px;color:#52665a}
+#page.authView .access .accessSubmit,#page.authView #useSample{height:48px;border-radius:50px;font-weight:650;width:100%;font-size:15px}
+#page.authView .access .accessSubmit{background:#193d30;color:#fffefa;margin-top:23px}
+#page.authView .access .accessSubmit:hover{background:#31583e}
+#page.authView #useSample{border:1px solid #bdcbb8}
+#page.authView #useSample:hover,#page.authView #samples button:hover{background:#eef5e6}
+#useSample[aria-expanded=true] svg{transform:rotate(180deg)}
+#page.authView .accessDivider{display:flex;align-items:center;gap:15px;font-size:13px;color:#657468;margin:16px 0}
+.accessDivider:before,.accessDivider:after{content:"";flex:1;height:1px;background:#dee4d9}
+#page.authView .access .accessNote{margin:18px 0 0;font-size:13px}
+#accessMsg:not(:empty){margin-top:12px;font-size:14px;color:#814326}
+#page.authView #samples button{width:100%;padding:12px 6px;justify-content:space-between;font-size:14px;border-radius:8px}
+#page.authView .accessFoot{margin:0;color:#52665a;font-size:13px;gap:24px}
+#page.authView .accessFoot a{color:inherit}
+.accessFoot :is(a,button):hover,#forgot:hover{text-decoration:underline}
+#page.authView .access :is(a,button):focus-visible{outline:3px solid #638649;outline-offset:3px}
+@media(max-width:520px){#page.authView .access{padding:30px 16px 22px;gap:24px}#page.authView .accessBody{padding:30px 22px 26px;border-radius:21px}}
+#page.authView #accessForm{display:block;border:none;padding:0;background:none;margin:0}
+#page.authView #accessForm input{background:white;border-radius:11px;border-color:#c6cfc4;display:block}
+#page.authView #accessForm input:focus{border-color:#456d46}
+#page.authView #accessForm label{display:block;margin:0}

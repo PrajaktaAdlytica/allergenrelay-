@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AllergenRelay | Allergen changeover evidence</title><meta name="theme-color" content="#c6dfa8"><meta name="description" content="Follow a batch through an allergen changeover. Compare the signed check with the approved package and the production lot."><link rel="icon" type="image/svg+xml" sizes="any" href="FAV"><link rel="apple-touch-icon" href="TOUCHICON"><style>STYLES</style></head>
+<body class="browse"><a class="skip" href="#main-content" onclick="event.preventDefault();skipToContent()">Skip to content</a><div id="homehead"></div>
+<div id="story">
+<div id="room" aria-hidden="true"><div id="hall"></div><div id="deskArt"></div><div id="storeArt"></div><div id="fieldArt"></div><div id="sunset"></div><div id="roadArt"></div><div id="blueprint"></div><div id="sun"></div><div id="baseShadow"></div>
+<img id="poster" alt=""><canvas id="world"></canvas><div id="slats"></div><div id="inkArt"></div></div>
+<div id="curtain" aria-hidden="true"><div class="brand">FULLMARK<span>AllergenRelay</span></div></div>
+<button id="skip" onclick="skip()">Skip intro ICONforward</button>
+<div id="inside">
+<header class="frame">
+<button class="brand" aria-label="AllergenRelay home" onclick="home()">LOGOAllergenRelay</button>
+<nav aria-label="Main"></nav>
+<div class="hact"><button id="freeze" class="round" onclick="freeze()" aria-label="Pause animation">ICONpause</button><a class="signin" href="#sign-in">Sign in</a><a class="headDemo" href="#demo">Demo</a><a class="request" href="#pilot">Request a paid pilot ICONup</a><button class="mobile" onclick="menu('nav')" aria-label="Open menu">ICONmenu</button></div>
+<div id="dropdown" hidden></div></header>
+<main>
+<section class="copy home" id="overview" aria-label="Overview">
+<div class="eyebrow"><span class="tinyLine"></span>Allergen changeover review</div>
+<h1>One batch.<br><em>Two label <br class="wide">versions.</em></h1>
+<p>Connect changeover evidence to the line that ran the batch. See where cleaning records, label proofs and lot times disagree.</p>
+<div class="buttons"><a class="action main" href="#demo">Explore the demo ICONarrow</a><button class="action line" onclick="startFilm()">ICONplay Follow the batch</button></div>
+</section>
+<section class="copy right" id="clean" aria-label="Cleaning record">
+<div class="eyebrow">01 &nbsp; / &nbsp; Equipment Crosswalk</div>
+<h2>Which line did<br><em>the crew clean?</em></h2>
+<p>The cleaning log names Packer 03. The equipment register links that name to Line 3 on the day of the changeover.</p>
+<div class="evidenceRow"><div>ICONfile <b>Cleaning signed</b><time>08:10</time></div><button onclick="review(0,1)">Packer 03 ICONarrow Line 3 <span>MAP-03 ICONup</span></button></div>
+<button class="detail" onclick="journey(2)">Check the label ICONarrow</button>
+</section>
+<section class="copy" id="pack" aria-label="Compare packaging">
+<div class="eyebrow">02 &nbsp; / &nbsp; Changeover Reconciliation</div>
+<h2>The check cites v3.<br><em>The proof says v4.</em></h2>
+<p>The verifier signed against an older label. The approved revision adds milk to the declaration.</p>
+<div class="proofRows">
+<button onclick="review(0,2)"><small>Signed check · 08:18</small><strong>Wheat</strong><b>v3</b></button>
+<button onclick="review(0,3)"><small>Approved proof · 06:00</small><strong>Wheat, <mark>milk</mark></strong><b>v4</b></button>
+</div>
+<button class="detail" onclick="journey(3)">Find the lot ICONarrow</button>
+</section>
+<section class="copy right" id="run" aria-label="Lot history">
+<div class="eyebrow">03 &nbsp; / &nbsp; QA Exceptions</div>
+<h2>Which label<br><em>actually ran?</em></h2>
+<p>Lot L-248 started on Line 3 at 08:20. The ERP record identifies the lot, but leaves the package version open.</p>
+<div class="badge">ICONwarn Unresolved · Line record needed</div>
+<div class="buttons"><button class="action main" onclick="review(0,4)">Review the records ICONup</button></div>
+</section>
+<section class="copy" id="dossier" aria-label="Audit trail">
+<div class="eyebrow">04 &nbsp; / &nbsp; Audit Dossier</div>
+<h2>Keep the gap<br><em>on the record.</em></h2><p>Capture the signed check, the approved proof and the missing line record in one timeline. The reviewer can export the gap while it stays open.</p>
+<button class="action main" onclick="review(0,3)">Review and export ICONdown</button>
+</section>
+<section class="copy right" id="products" aria-label="Products">
+<div class="eyebrow">Products</div><h2>One changeover.<br><em>Four tools for QA.</em></h2>
+<div id="tools"></div><div id="sample" aria-hidden="true"></div>
+</section>
+<section class="copy" id="trial" aria-label="Pilot">
+<div class="eyebrow">Paid pilot</div>
+<h2>Try it on your<br><em>last 40 changeovers.</em></h2>
+<p>Compare the same closed cases with your current QA process. Count confirmed conflicts and false alarms, including approved variations.</p>
+<div class="buttons"><button class="action main" onclick="goto('pilot')">Request a paid pilot ICONup</button><button class="action line" onclick="menu('scorecard')">Scorecard</button></div>
+</section>
+<footer class="copy right" id="end" aria-label="Company">
+<div class="eyebrow">AllergenRelay</div><h2>Bring one case<br><em>to the table.</em></h2>
+<p>Which changeover last held up a review? Start with the records your team already uses.</p>
+<div class="buttons"><a class="action main" href="#contact">Contact us ICONup</a><a class="action line" href="#pilot">Plan a pilot</a></div>
+<div class="footlinks"><a href="#about">About</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><button onclick="restart()">Replay ICONreplay</button></div>
+</footer>
+</main>
+<div id="tags"><button onclick="journey(1)">01 &nbsp; Clean</button><button onclick="journey(2)">02 &nbsp; Pack</button><button onclick="journey(3)">03 &nbsp; Run</button></div>
+<div id="batchstrip"><button onclick="goSection('walk')"><span class="scrollArrow">ICONarrow</span>How it works</button><button onclick="review(0,0)">ICONfile <time>08:10</time> Cleaning signed</button><button onclick="review(0,2)">ICONwarn <time>08:18</time> Label v3 checked</button><button onclick="review(0,4)">ICONbox <time>08:20</time> Lot L-248 starts</button><small>DEMO · SIMULATED DATA</small></div><div id="rail" class="frame">
+<div class="lot"><b>ICONbox Lot L-248 <span>Line 3</span></b><small>DEMO · SIMULATED DATA</small></div>
+<div id="navsteps" role="group" aria-label="Story sections"></div>
+<div id="controls"><button class="round" onclick="home()" title="Exit tour" aria-label="Exit tour">ICONback</button>
+<button class="round" id="expand" onclick="cinema()" aria-pressed="false" aria-label="Cinema view" title="Cinema view">ICONopen</button><button class="round" id="repeat" aria-label="Replay intro" title="Replay intro" onclick="restart()">ICONreplay</button>
+<button class="round" id="motion" onclick="pause()"></button>
+<button class="round next" id="forward" onclick="advance()" aria-label="Next section">ICONarrow</button></div></div>
+</div>
+</div>
+<div id="page" hidden><div id="pagehead"></div><div id="flow"><main id="content" tabindex="-1"></main><div id="sitemap"></div></div></div>
+<main id="landing" tabindex="-1"></main><div id="runway"  aria-hidden="true"></div>
+<dialog id="workbench" aria-label="Changeover Reconciliation demo">WORKBENCH</dialog>
+POPUP
+<script>ENGINE</script><script>LOGIC</script></body></html>

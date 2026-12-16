@@ -1,0 +1,16 @@
+body .brand,body #page.authView .access .accessBrand,.printBrand{font-family:House,serif!important;letter-spacing:.045em!important;font-weight:700!important;line-height:1!important;text-transform:uppercase;white-space:nowrap}
+body header.frame .brand{font-size:clamp(18px,1.44vw,26px)!important;gap:8px}
+body .brand svg.mark{width:1.85em!important;height:1.85em!important;flex-shrink:0}
+body #page.authView .access .accessBrand{display:flex;flex-direction:column;align-items:center;font-size:23px;gap:7px}
+#page.authView .accessBrand .mark{width:105px;height:auto}
+body #page.authView .access{padding-top:clamp(18px,3.2vh,36px);gap:20px}
+body .atlasFoot .brand{font-size:clamp(21px,2.22vw,42px)!important;color:#fcf7e9!important}
+body #curtain .brand{font-size:clamp(20px,3.2vw,62px)!important;flex-direction:column;gap:.35em}
+body #curtain .brand .mark{width:4.3em!important;height:auto!important}
+body #curtain .brand span{text-align:center;padding-inline:0}
+body .apphead .brand{font-size:clamp(14px,1.2vw,19px)!important;gap:5px}
+body #dialog .brand{font-size:17px!important}
+.printBrand{display:none}
+@media print{.printBrand{display:flex;align-items:center;gap:8px;margin-bottom:16px}.printBrand svg{width:34px}}
+@media(max-width:1150px){body header.frame .brand{font-size:16px!important}}
+@media(max-width:500px){body header.frame .brand{font-size:clamp(13px,4vw,17px)!important}body .apphead .brand{font-size:clamp(10px,3vw,12px)!important}#page.authView .accessBrand .mark{width:82px}}
